@@ -1,0 +1,6 @@
+{
+  "reference": {"path": "runs/reference"},
+  "candidate": {"path": "runs/partitions"},
+  "relation": "equal",
+  "require_complete_sources": true
+}

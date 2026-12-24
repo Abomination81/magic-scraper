@@ -1,0 +1,8 @@
+[
+  {
+    "url": "https://tableau-ext.mt.gov/t/DOA/views/FindAnEmployerW3P/FindAnEmployer",
+    "response_kind": "tableau",
+    "min_records": 1,
+    "tableau": {"mode": "summary"}
+  }
+]

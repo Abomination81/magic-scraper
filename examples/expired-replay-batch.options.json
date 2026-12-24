@@ -1,0 +1,8 @@
+{
+  "collection": {
+    "access_profile": "my-session",
+    "profiles_dir": "private-profiles",
+    "max_validation_seconds": 600
+  },
+  "max_partitions_per_run": 100
+}
