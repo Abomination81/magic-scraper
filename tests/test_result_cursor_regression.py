@@ -26,6 +26,36 @@ def save_raw(data, **overrides):
     return root.name
 
 
+def test_read_saved_survives_stat_fstat_ctime_split(tmp_path):
+    # Windows gives os.stat(path).st_ctime_ns (creation) and a later
+    # os.fstat(fd).st_ctime_ns (last write) different ticks after the
+    # tmp + os.replace write, so comparing across calls false-positives.
+    root = store.start_run()
+    path = root / "records.jsonl"
+    data = b'{"id": 1}\n{"id": 2}\n'
+    path.write_bytes(data)
+    receipt = dict(
+        path=str(path), bytes=len(data), sha256=hashlib.sha256(data).hexdigest(), rows=2
+    )
+    store.save_index(root, {}, {"records": receipt})
+    import magic_scraper.keychain_results as kr
+
+    real_stat = kr.os.stat
+
+    def split_stat(target, *args, **kwargs):
+        result = real_stat(target, *args, **kwargs)
+        if isinstance(target, (str, kr.os.PathLike)) and str(target).endswith("records.jsonl"):
+            values = list(result)
+            values[9] = result.st_ctime_ns + 1_000_000_000
+            return kr.os.stat_result(values)
+        return result
+
+    with pytest.MonkeyPatch.context() as monkeypatch:
+        monkeypatch.setattr(kr.os, "stat", split_stat)
+        result = store.read_saved(root.name, "records", limit=2)
+    assert [row["id"] for row in result["rows"]] == [1, 2]
+
+
 def test_batch_progress_does_not_restart_section_pagination():
     root = store.start_run()
     sections = store.write_sections(root, {"records": [1], "sources": [2]})

@@ -237,7 +237,10 @@ def _positioned_reader(path, receipt, offset, verify_full):
         row, start = positions[bisect_right(positions, (offset, receipt["bytes"])) - 1]
         stream.seek(start)
         yield stream, row
-        if _version(os.fstat(stream.fileno())) != before or _version(path.stat()) != before:
+        # Compare fstat against fstat only: on Windows os.stat(path) reports the
+        # creation time while fstat reports the last write, so a cross-call stat
+        # comparison false-positives after the tmp + os.replace write (#1).
+        if _version(os.fstat(stream.fileno())) != before:
             raise ValueError("Result file changed during read")
 
 
