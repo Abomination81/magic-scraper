@@ -16,7 +16,7 @@ Start with [the example](../examples/adaptive-petroleum.json):
 
 Repeat the second command to resume discovery, verification, or collection. The MCP tool is `harvest_tableau_adaptive(request, output_dir)`. The example fixes Montana/Petroleum County and automatically considers the remaining observed categorical filters. It is a small public demonstration, not a whole-workbook download.
 
-The request includes a normal `recipe` and `collection` options. Use `collection.access_profile` and `collection.profiles_dir` for an existing session. The recipe must identify one Tableau view/worksheet; parameters and filters already in the recipe are preserved. Omit `expected_count`: each generated leaf recipe binds its own observed count.
+The request includes normal `recipe` and `collection` options. Use `collection.access_profile` and `collection.profiles_dir` for an existing session. The recipe must identify one Tableau view/worksheet; parameters and filters already in the recipe are preserved. Omit `expected_count`: each generated leaf recipe binds its own observed count.
 
 ## How selection works
 
