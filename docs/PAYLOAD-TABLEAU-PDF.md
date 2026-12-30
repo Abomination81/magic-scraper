@@ -24,7 +24,7 @@ The earlier verified v3 collection acquired all **55,127 selected summary rows**
 - ATTR(Phone Number), ATTR(Telephone Number).
 - AVG(Latitude), AVG(Longitude).
 
-That establishes coverage of one selected summary interface. It does not establish all fields in every export or all underlying records. Fresh underlying-table and datasource-table enumeration return permission errors. The published State parameter currently selects native `30`, alias `Montana`; other selections are separate contexts.
+That establishes coverage of one selected summary interface. It does not establish all fields in every export or all underlying records. Fresh underlying-table and datasource-table enumeration returns permission errors. The published State parameter currently selects native `30`, alias `Montana`; other selections are separate contexts.
 
 The inventory also exposes filter attributes absent from these rows. Complete observed domains include 56 counties, 407 `NaicsCode5` choices, 389 ZIP codes and 21 coarse industry categories. These are domain-choice counts, not employer totals. NAICS includes a distinct null choice. Existing exact categorical partitioning can use these observed values instead of guessing digit prefixes, but its relevant-domain and selection checks must still pass.
 
